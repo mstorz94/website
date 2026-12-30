@@ -161,11 +161,10 @@
   }
 
   /* --- 2. Weg: die Wolfsfaehrte -------------------------------------------
-     Beginnt unter dem Zitat und zieht zwischen Foto und Text durch die drei
-     Stationen bis zum Gespraech. Der Wolf schnuert, setzt die Pfoten also fast
-     in eine Linie. Gerechnet aus den echten Positionen der Bloecke, damit nie
-     ein Abdruck auf Text oder Foto liegt. Am Handy laeuft sie links neben dem
-     Text und hinter den Fotos durch. */
+     Grosse, zarte Abdruecke als Wasserzeichen hinter allem, wie die Spirale bei
+     "Lass uns sprechen". Sie beginnen unter dem Zitat und ziehen in einem
+     Bogen durch die drei Stationen bis zum Gespraech. Gerechnet aus den
+     echten Positionen der Bloecke; hinter Fotos faellt der Abdruck weg. */
   function weg() {
     var strecke = document.getElementById('strecke');
     if (!strecke) return;
@@ -203,40 +202,32 @@
       var Z = kasten(zitat), K = kapitel.map(kasten);
       var F = kapitel.map(function (k) { return kasten(k.querySelector('.ch-media')); });
       var T = kapitel.map(function (k) { return kasten(k.querySelector('.ch-text')); });
-      var mitte = o.width / 2, gross = breit.matches, x = mitte, y = Z.b + 26, d = 'M' + r(x) + ' ' + r(y);
+      var mitte = o.width / 2, gross = breit.matches, x = mitte, y = Z.b + (gross ? 58 : 34), d = 'M' + r(x) + ' ' + r(y);
       var schwung = function (nx, ny) {
-        var h = (ny - y) * .55;
+        var h = (ny - y) * .5;
         d += 'C' + r(x) + ' ' + r(y + h) + ' ' + r(nx) + ' ' + r(ny - h) + ' ' + r(nx) + ' ' + r(ny);
         x = nx; y = ny;
       };
+      // Ein grosser Bogen: an jeder Station zur Textseite hin, weg vom Foto
       K.forEach(function (k, i) {
-        if (gross) {
-          var gasse = F[i].l < T[i].l ? (F[i].r + T[i].l) / 2 : (T[i].r + F[i].l) / 2;
-          schwung(gasse, k.t + 24);
-          // in der Gasse leicht pendeln, kein Lineal
-          schwung(gasse + (i % 2 ? -13 : 13), k.t + (k.b - k.t) * .52);
-          schwung(gasse, k.b - 12);
-        } else {
-          schwung(mitte, F[i].t + 20);
-          schwung(T[i].l + 15, F[i].b - 20);
-          schwung(T[i].l + 15, T[i].b - 6);
-        }
+        if (gross) schwung(F[i].l < T[i].l ? T[i].l + (T[i].r - T[i].l) * .36 : T[i].r - (T[i].r - T[i].l) * .36, (k.t + k.b) / 2);
+        else schwung(o.width * (i % 2 ? .3 : .7), (T[i].t + T[i].b) / 2);
       });
-      schwung(mitte, o.height - 30);
+      schwung(mitte, o.height - (gross ? 62 : 44));
 
       linie.setAttribute('d', d);
       svg.setAttribute('viewBox', '0 0 ' + r(o.width) + ' ' + r(o.height));
       svg.setAttribute('width', r(o.width));
       svg.setAttribute('height', r(o.height));
 
-      var schritt = gross ? 44 : 34, seite = gross ? 8 : 5.5, mass = gross ? 1 : .7, laenge = linie.getTotalLength();
+      var schritt = gross ? 112 : 80, seite = gross ? 27 : 19, mass = gross ? 3.1 : 2.1, laenge = linie.getTotalLength();
       gruppe.textContent = '';
       tritte = [];
       for (var l = 0, nr = 0; l < laenge; l += schritt, nr++) {
         var a = linie.getPointAtLength(l), b = linie.getPointAtLength(Math.min(laenge, l + 3)), c = linie.getPointAtLength(Math.max(0, l - 3));
         var w = Math.atan2(b.y - c.y, b.x - c.x), v = nr % 2 ? 1 : -1;
         var px = a.x - Math.sin(w) * seite * v, py = a.y + Math.cos(w) * seite * v;
-        if (F.some(function (f) { return px > f.l - 18 && px < f.r + 18 && py > f.t - 20 && py < f.b + 18; })) continue;
+        if (F.some(function (f) { return px > f.l && px < f.r && py > f.t && py < f.b; })) continue;
         var platz = machen('g', { transform: 'translate(' + r(px) + ' ' + r(py) + ') rotate(' + r(w * 180 / Math.PI + 90 + v * 5) + ') scale(' + mass + ')' }, gruppe);
         var tritt = machen('g', { 'class': 'tritt' }, platz);
         machen('use', { href: '#pfote' }, tritt);
@@ -271,7 +262,7 @@
       if (!offen) return;
       tritte[gegangen][0].setAttribute('class', 'tritt da');
       gegangen++;
-      naechster = zeit + (offen > 14 ? .03 : offen > 5 ? .085 : .17);
+      naechster = zeit + (offen > 6 ? .08 : offen > 2 ? .2 : .36);
     });
   }
 
