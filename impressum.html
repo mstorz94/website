@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  Rechtsseite: Impressum (Pflicht in Deutschland, § 5 DDG / ehem. § 5 TMG).
+  Gemeinsame Grundlage: assets/base.css + assets/site.js.
+  Angaben sind vollstaendig ausgefuellt - keine Platzhalter mehr.
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add("js");</script>
+<meta name="robots" content="noindex, nofollow" />
+<title>Impressum | Michael Storz</title>
+<meta name="description" content="Impressum – Anbieterkennzeichnung der Website von Michael Storz." />
+<link rel="preload" href="assets/fonts/alegreya-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/base.css" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="theme-color" content="#0c0e0b" />
+<script src="assets/site.js" defer></script>
+<style>
+  /* Rechtsseiten sind schmaler als die Inhaltsseiten */
+  .wrap{width:min(780px,92vw);}
+
+  /* Kopfbereich */
+  header.legal-hero{position:relative;padding:clamp(130px,20vh,200px) 0 clamp(40px,7vw,70px);overflow:hidden;border-bottom:1px solid var(--line);}
+  header.legal-hero .koru-wm{position:absolute;top:50%;right:-60px;width:min(60vw,360px);height:min(60vw,360px);transform:translateY(-50%);color:var(--gold);opacity:.06;animation:spin-y 140s linear infinite;}
+  @keyframes spin-y{to{transform:translateY(-50%) rotate(360deg);}}
+  header.legal-hero .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.04em;color:var(--bone-dim);margin-bottom:18px;transition:color .25s;}
+  header.legal-hero .back:hover{color:var(--gold-2);}
+  header.legal-hero h1{font-size:clamp(37px,6.4vw,64px);font-weight:500;margin-top:10px;}
+  header.legal-hero h1 em{color:var(--gold-2);}
+
+  /* Rechtstext */
+  main{padding:clamp(48px,8vw,90px) 0 clamp(64px,10vw,120px);}
+  .legal h2{font-size:clamp(21px,2.8vw,28px);font-weight:500;color:var(--bone);margin:42px 0 14px;}
+  .legal h2:first-child{margin-top:0;}
+  .legal h3{font-size:18px;font-weight:700;font-family:var(--sans);color:var(--gold-2);margin:26px 0 8px;}
+  .legal p{color:var(--bone-dim);font-size:17.5px;margin-bottom:14px;}
+  .legal a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;}
+  .legal a:hover{color:var(--gold);}
+  .legal .addr{font-style:normal;color:var(--bone);font-size:18px;line-height:1.9;display:block;margin:6px 0 14px;}
+  .legal .updated{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);}
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <nav id="nav">
+    <a href="index.html" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" />Michael Storz</a>
+    <div class="links">
+      <a href="index.html">Startseite</a>
+      <a href="https://wa.me/491602302132" class="cta">Schreib mir</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" inert>
+    <a href="index.html">Startseite</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="https://wa.me/491602302132">Schreib mir</a>
+  </div>
+
+  <header class="legal-hero">
+    <span class="koru koru-wm"></span>
+    <div class="wrap">
+      <a href="index.html" class="back">← zurück zur Startseite</a>
+      <div class="eyebrow">Rechtliches</div>
+      <h1><em>Impressum</em></h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap legal">
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <address class="addr">
+        Michael Storz<br>
+        Zehnerweg 13<br>
+        86899 Landsberg am Lech<br>
+        Deutschland
+      </address>
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon / WhatsApp: <a href="https://wa.me/491602302132">+49&nbsp;160&nbsp;2302132</a><br>
+        E-Mail: <a href="mailto:info@wairua-spirit.de">info@wairua-spirit.de</a>
+      </p>
+
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <address class="addr">
+        Michael Storz<br>
+        Zehnerweg 13<br>
+        86899 Landsberg am Lech
+      </address>
+
+      <h2>Streitschlichtung</h2>
+      <p>
+        Die Plattform der Europäischen Kommission zur Online-Streitbeilegung (OS-Plattform) wurde
+        eingestellt und steht nicht mehr zur Verfügung. Ein Hinweis darauf entfällt daher.
+      </p>
+      <p>
+        Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer
+        Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+
+      <h2>Haftung für Inhalte</h2>
+      <p>
+        Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten
+        nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG bin ich als
+        Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+        Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige
+        Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von
+        Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche
+        Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung
+        möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werde ich diese Inhalte
+        umgehend entfernen.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen
+        Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen.
+        Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der
+        Seiten verantwortlich. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Links
+        umgehend entfernen.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
+        dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der
+        Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung
+        des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den
+        privaten, nicht kommerziellen Gebrauch gestattet.
+      </p>
+
+      <p class="updated">Stand: Dezember 2026</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" loading="lazy" />Michael Storz</div>
+      <p>Räume für Verbindung, Gemeinschaft und Naturerfahrung.</p>
+      <div class="f-links">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<!--
+  Rechtsseite: Datenschutzerklärung (Pflicht nach DSGVO).
+  Gemeinsame Grundlage: assets/base.css + assets/site.js.
+  Auf den realen Aufbau zugeschnitten: GitHub-Pages-Hosting, lokale Fonts, WhatsApp,
+  Google Workspace und YouTube (Zwei-Klick). Die Abschnitte zu Google Formulare
+  (Retreat) und Google Kalender (Begleitung) sind seit 02.12.2026 raus, weil beide
+  Seiten archiviert sind - beim Reaktivieren wieder einfuegen (Git-Historie).
+  Angaben sind vollstaendig ausgefuellt - keine Platzhalter mehr.
+-->
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add("js");</script>
+<meta name="robots" content="noindex, nofollow" />
+<title>Datenschutzerklärung | Michael Storz</title>
+<meta name="description" content="Datenschutzerklärung nach DSGVO für die Website von Michael Storz." />
+<link rel="preload" href="assets/fonts/alegreya-500-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/alegreya-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/base.css" />
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta name="theme-color" content="#0c0e0b" />
+<script src="assets/site.js" defer></script>
+<style>
+  /* Rechtsseiten sind schmaler als die Inhaltsseiten */
+  .wrap{width:min(780px,92vw);}
+
+  /* Kopfbereich */
+  header.legal-hero{position:relative;padding:clamp(130px,20vh,200px) 0 clamp(40px,7vw,70px);overflow:hidden;border-bottom:1px solid var(--line);}
+  header.legal-hero .koru-wm{position:absolute;top:50%;right:-60px;width:min(60vw,360px);height:min(60vw,360px);transform:translateY(-50%);color:var(--gold);opacity:.06;animation:spin-y 140s linear infinite;}
+  @keyframes spin-y{to{transform:translateY(-50%) rotate(360deg);}}
+  header.legal-hero .back{display:inline-flex;align-items:center;gap:7px;font-size:14px;letter-spacing:.04em;color:var(--bone-dim);margin-bottom:18px;transition:color .25s;}
+  header.legal-hero .back:hover{color:var(--gold-2);}
+  header.legal-hero h1{font-size:clamp(33px,5.5vw,57px);font-weight:500;margin-top:10px;}
+  header.legal-hero h1 em{color:var(--gold-2);}
+
+  /* Rechtstext */
+  main{padding:clamp(48px,8vw,90px) 0 clamp(64px,10vw,120px);}
+  .legal h2{font-size:clamp(21px,2.8vw,28px);font-weight:500;color:var(--bone);margin:42px 0 14px;}
+  .legal h2:first-child{margin-top:0;}
+  .legal h3{font-size:18px;font-weight:700;font-family:var(--sans);color:var(--gold-2);margin:26px 0 8px;}
+  .legal p{color:var(--bone-dim);font-size:17.5px;margin-bottom:14px;}
+  .legal ul{color:var(--bone-dim);font-size:17.5px;margin:0 0 16px;padding-left:22px;}
+  .legal li{margin-bottom:8px;}
+  .legal a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;}
+  .legal a:hover{color:var(--gold);}
+  .legal .addr{font-style:normal;color:var(--bone);font-size:18px;line-height:1.9;display:block;margin:6px 0 14px;}
+  .legal .updated{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);}
+</style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <nav id="nav">
+    <a href="index.html" class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" />Michael Storz</a>
+    <div class="links">
+      <a href="index.html">Startseite</a>
+      <a href="https://wa.me/491602302132" class="cta">Schreib mir</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" inert>
+    <a href="index.html">Startseite</a>
+    <a href="impressum.html">Impressum</a>
+    <a href="https://wa.me/491602302132">Schreib mir</a>
+  </div>
+
+  <header class="legal-hero">
+    <span class="koru koru-wm"></span>
+    <div class="wrap">
+      <a href="index.html" class="back">← zurück zur Startseite</a>
+      <div class="eyebrow">Rechtliches</div>
+      <h1><em>Datenschutz&shy;erklärung</em></h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap legal">
+
+      <h2>1. Datenschutz auf einen Blick</h2>
+      <p>
+        Der Schutz deiner persönlichen Daten ist mir ein wichtiges Anliegen. Diese Website ist
+        bewusst schlank gehalten: Sie setzt <strong>keine Cookies</strong>, nutzt
+        <strong>keine Tracking- oder Analyse-Dienste</strong> und bindet keine Werbung ein.
+        Personenbezogene Daten verarbeite ich nur, wenn du selbst Kontakt aufnimmst, sowie
+        technisch unvermeidbar beim Aufruf der Seite (siehe Punkt&nbsp;3).
+      </p>
+      <p>
+        Eine Besonderheit gibt es: Auf der Startseite ist ein Video von YouTube eingebunden, das
+        aber <strong>erst auf deinen Klick hin</strong> geladen wird (Punkt&nbsp;7).
+      </p>
+
+      <h2>2. Verantwortlicher</h2>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist:</p>
+      <address class="addr">
+        Michael Storz<br>
+        Zehnerweg 13<br>
+        86899 Landsberg am Lech<br>
+        Deutschland<br>
+        Telefon / WhatsApp: <a href="https://wa.me/491602302132">+49&nbsp;160&nbsp;2302132</a><br>
+        E-Mail: <a href="mailto:info@wairua-spirit.de">info@wairua-spirit.de</a>
+      </address>
+
+      <h2>3. Hosting &amp; Server-Logfiles</h2>
+      <p>
+        Diese Website wird bei <strong>GitHub Pages</strong> gehostet, einem Dienst der
+        GitHub,&nbsp;Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA&nbsp;94107, USA.
+        Beim Aufruf der Seite verarbeitet GitHub aus technischen Gründen Daten, die dein Browser
+        automatisch übermittelt:
+      </p>
+      <ul>
+        <li>deine (gekürzte oder vollständige) IP-Adresse</li>
+        <li>Datum und Uhrzeit des Zugriffs</li>
+        <li>die konkret aufgerufene Seite/Datei</li>
+        <li>verwendeter Browser und Betriebssystem (User-Agent)</li>
+        <li>die zuvor besuchte Seite (Referrer), sofern übermittelt</li>
+      </ul>
+      <p>
+        Diese Verarbeitung ist erforderlich, um die Website technisch auszuliefern und ihre
+        Sicherheit und Stabilität zu gewährleisten. Rechtsgrundlage ist das berechtigte Interesse
+        an einer sicheren und funktionsfähigen Bereitstellung der Website gemäß
+        <strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO</strong>.
+      </p>
+      <p>
+        Da GitHub Daten auch in den USA verarbeiten kann, erfolgt eine Übermittlung in ein Drittland.
+        Grundlage hierfür sind die Standardvertragsklauseln der EU-Kommission. Weitere Informationen
+        findest du in der Datenschutzerklärung von GitHub:
+        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.
+      </p>
+
+      <h2>4. Schriftarten (lokal eingebunden)</h2>
+      <p>
+        Zur einheitlichen Darstellung nutzt diese Website die Schriftarten „Alegreya"
+        und „Alegreya&nbsp;Sans". Diese werden <strong>lokal vom eigenen Server ausgeliefert</strong> und nicht von
+        Servern Dritter (etwa Google&nbsp;Fonts) nachgeladen. Beim Laden der Schriften findet daher
+        <strong>keine Übermittlung deiner IP-Adresse an Google</strong> oder andere Drittanbieter statt.
+      </p>
+      <h2>5. Kontaktaufnahme (WhatsApp, E-Mail, Telefon)</h2>
+      <p>
+        Wenn du mich über die auf der Seite verlinkten Wege kontaktierst – insbesondere per
+        <strong>WhatsApp</strong>, E-Mail oder Telefon – werden die von dir übermittelten Daten
+        (z.&nbsp;B. Name, Telefonnummer, Nachrichteninhalt) zur Bearbeitung deiner Anfrage
+        gespeichert und verarbeitet. Rechtsgrundlage ist <strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b
+        DSGVO</strong> (Anbahnung/Durchführung eines Vertrags) bzw.
+        <strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO</strong> (berechtigtes Interesse an der
+        Beantwortung von Anfragen). Ich gebe diese Daten nicht ohne deine Einwilligung weiter und
+        lösche sie, sobald sie nicht mehr erforderlich sind und keine gesetzlichen
+        Aufbewahrungspflichten entgegenstehen.
+      </p>
+      <p>
+        <strong>Hinweis zu WhatsApp:</strong> WhatsApp ist ein Dienst der Meta Platforms Ireland
+        Ltd. Wenn du mir über WhatsApp schreibst, gelten zusätzlich die Datenschutzbestimmungen
+        von WhatsApp/Meta. Wenn du das nicht möchtest, nutze bitte E-Mail oder Telefon.
+      </p>
+
+      <h2>6. E-Mail-Versand (Google Workspace)</h2>
+      <p>
+        Meine E-Mail-Kommunikation läuft technisch über
+        <strong>Google Workspace</strong> (Google Ireland Limited). Schreibst du mir eine E-Mail,
+        werden Inhalt und Metadaten auf den Servern von Google verarbeitet. Auch hier kann eine
+        Verarbeitung in den USA auf Grundlage der EU-Standardvertragsklauseln erfolgen.
+      </p>
+
+      <h2>7. Video-Einbindung (YouTube, Zwei-Klick-Lösung)</h2>
+      <p>
+        Auf der Startseite ist ein Video eingebunden, das bei YouTube liegt – einem Dienst der
+        Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
+      </p>
+      <p>
+        Beim Aufruf der Seite wird <strong>noch keine Verbindung zu YouTube hergestellt</strong>.
+        Zunächst siehst du nur ein Vorschaubild, das von diesem Server ausgeliefert wird. Erst wenn
+        du dieses Vorschaubild <strong>anklickst</strong>, wird der Videoplayer nachgeladen und eine
+        Verbindung zu Google aufgebaut. Dabei werden deine IP-Adresse und Angaben zu deinem Browser
+        an Google übermittelt; bist du gleichzeitig in deinem Google-Konto angemeldet, kann Google
+        den Aufruf diesem Konto zuordnen.
+      </p>
+      <p>
+        Der Player wird im Modus <em>youtube-nocookie.com</em> („erweiterter Datenschutzmodus")
+        eingebunden. Google setzt damit nach eigenen Angaben erst dann Cookies bzw. vergleichbare
+        Kennungen, wenn du das Video tatsächlich abspielst.
+      </p>
+      <p>
+        Rechtsgrundlage für das Nachladen ist deine <strong>Einwilligung</strong>, die du mit dem
+        Klick auf das Vorschaubild erteilst (<strong>Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a
+        DSGVO</strong>). Du kannst sie jederzeit für die Zukunft widerrufen, indem du das Video
+        nicht mehr aufrufst. Solange du nicht klickst, findet keine Übermittlung an Google statt.
+      </p>
+      <p>
+        Da Google Daten auch in den USA verarbeiten kann, erfolgt gegebenenfalls eine Übermittlung
+        in ein Drittland. Weitere Informationen findest du in der Datenschutzerklärung von Google:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.
+      </p>
+
+      <h2>8. Deine Rechte</h2>
+      <p>Dir stehen nach der DSGVO jederzeit folgende Rechte zu:</p>
+      <ul>
+        <li><strong>Auskunft</strong> über die zu dir gespeicherten Daten (Art.&nbsp;15 DSGVO)</li>
+        <li><strong>Berichtigung</strong> unrichtiger Daten (Art.&nbsp;16 DSGVO)</li>
+        <li><strong>Löschung</strong> deiner Daten (Art.&nbsp;17 DSGVO)</li>
+        <li><strong>Einschränkung</strong> der Verarbeitung (Art.&nbsp;18 DSGVO)</li>
+        <li><strong>Datenübertragbarkeit</strong> (Art.&nbsp;20 DSGVO)</li>
+        <li><strong>Widerspruch</strong> gegen die Verarbeitung (Art.&nbsp;21 DSGVO)</li>
+      </ul>
+      <p>
+        Zur Ausübung deiner Rechte genügt eine formlose Mitteilung an die oben genannten
+        Kontaktdaten.
+      </p>
+
+      <h2>9. Beschwerderecht bei der Aufsichtsbehörde</h2>
+      <p>
+        Unabhängig davon hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde über die
+        Verarbeitung deiner personenbezogenen Daten zu beschweren – in der Regel bei der Behörde
+        deines Wohnsitzes oder des Sitzes des Verantwortlichen.
+      </p>
+
+      <h2>10. SSL-/TLS-Verschlüsselung</h2>
+      <p>
+        Diese Seite wird ausschließlich über eine verschlüsselte HTTPS-Verbindung ausgeliefert.
+        Dadurch sind die übertragenen Daten für Dritte nicht ohne Weiteres mitlesbar.
+      </p>
+
+      <h2>11. Aktualität dieser Erklärung</h2>
+      <p>
+        Diese Datenschutzerklärung wird angepasst, sobald sich an der Website oder den
+        eingesetzten Diensten etwas Wesentliches ändert. Es gilt jeweils die hier veröffentlichte
+        aktuelle Fassung.
+      </p>
+
+      <p class="updated">Stand: Dezember 2026</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand"><img class="brand-logo" src="assets/logo-cream.png" alt="" width="160" height="145" loading="lazy" />Michael Storz</div>
+      <p>Räume für Verbindung, Gemeinschaft und Naturerfahrung.</p>
+      <div class="f-links">
+        <a href="index.html">Startseite</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
