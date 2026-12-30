@@ -121,11 +121,37 @@
     .js .stagger.in > .pillar:hover img,.ch-media:hover img{transform:scale(1.05);}
   }
   @media(prefers-reduced-motion:reduce){ .pillar,.ch-media{scale:none;} }
-  /* Campbell-Zitat zwischen Damals und Aufbruch */
-  .weg-quote{position:relative;text-align:center;max-width:860px;margin:clamp(70px,10vw,120px) auto;}
+  /* Campbell-Zitat: der Auftakt, darunter beginnt die Faehrte */
+  .weg-quote{position:relative;text-align:center;max-width:860px;margin:0 auto clamp(130px,14vw,190px);}
   .weg-quote::before,.weg-quote::after{content:"";display:block;width:60px;height:1px;background:var(--gold);margin:0 auto;opacity:.7;}
   .weg-quote blockquote{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,3.3vw,40px);line-height:1.3;margin:30px 0 14px;}
   .weg-quote figcaption{color:var(--gold-2);font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:30px;}
+
+  /* --- Die Faehrte: Wolfsspuren vom Zitat durch die drei Stationen --------
+     Gezeichnet in assets/waldgang.js. Jeder Abdruck leuchtet beim Auftreten
+     kurz auf und sinkt dann in den Boden. */
+  #strecke{position:relative;padding-bottom:clamp(120px,13vw,170px);}
+  #strecke > .weg-quote,#strecke > .chapter{position:relative;z-index:1;}
+  #strecke + .about-video{margin-top:0;}
+  .faehrte{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none;fill:var(--gold);}
+  .tritt{opacity:0;}
+  .tritt.alt{opacity:.42;}
+  .tritt.da{animation:tritt 1.9s var(--ease-out) forwards;}
+  @keyframes tritt{
+    0%{opacity:0;transform:scale(1.55);fill:var(--gold-2);}
+    14%{opacity:1;transform:scale(.94);fill:#ffe3ae;}
+    24%{opacity:1;transform:scale(1);fill:#ffe3ae;}
+    100%{opacity:.42;transform:scale(1);fill:var(--gold);}
+  }
+  @media(min-width:901px){
+    #strecke .chapter{grid-template-columns:280px minmax(0,1fr);gap:132px;max-width:1010px;}
+    #strecke .chapter.flip{grid-template-columns:minmax(0,1fr) 280px;}
+    #strecke .chapter + .chapter{margin-top:clamp(130px,14vw,190px);}
+  }
+  @media(max-width:900px){
+    #strecke .ch-text{padding-left:44px;}
+    #strecke .chapter + .chapter{margin-top:104px;}
+  }
 
   /* Video */
   .about-video{margin:clamp(64px,9vw,104px) auto 0;max-width:640px;text-align:center;}
@@ -356,6 +382,12 @@
         <h2>Mein Weg</h2>
       </div>
 
+      <div id="strecke">
+      <figure class="weg-quote reveal">
+        <blockquote>„Wir müssen bereit sein, uns von dem Leben zu lösen, das wir geplant haben, damit wir das Leben finden, das auf uns wartet.“</blockquote>
+        <figcaption>Joseph Campbell</figcaption>
+      </figure>
+
       <div class="chapter">
         <figure class="ch-media reveal">
           <img src="assets/lp-damals.jpg" width="640" height="853" loading="lazy" alt="Michael 2018 im Anzug mit Krawatte, Bewerbungsfoto vor grauem Hintergrund" />
@@ -368,11 +400,6 @@
           <p>2019 hatte ich scheinbar alles erreicht: einen sicheren Job, eine stabile Beziehung, eine eigene Wohnung und klare Perspektiven. Und doch merkte ich, wie unglücklich ich tief in mir war.</p>
         </div>
       </div>
-
-      <figure class="weg-quote reveal">
-        <blockquote>„Wir müssen bereit sein, uns von dem Leben zu lösen, das wir geplant haben, damit wir das Leben finden, das auf uns wartet.“</blockquote>
-        <figcaption>Joseph Campbell</figcaption>
-      </figure>
 
       <div class="chapter flip">
         <figure class="ch-media reveal">
@@ -394,6 +421,8 @@
           <p>Zurück in Deutschland fand ich meinen Weg in die Naturverbindung, unter anderem durch meine Wildnispädagogik-Ausbildung 2024 und meine Zusammenarbeit mit der <a href="https://wildnisschule-naturgefuehl.de/" target="_blank" rel="noopener">Wildnisschule Naturgefühl</a>.</p>
           <p>Heute habe ich das Privileg, diese Verbindung zu leben und meine Erfahrung an andere weiterzugeben. Zum ersten Mal habe ich das Gefühl, wirklich angekommen zu sein.</p>
         </div>
+      </div>
+
       </div>
 
       <div class="about-video reveal">

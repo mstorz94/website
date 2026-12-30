@@ -2,7 +2,7 @@
    Waldgang - die lebendigen Teile der Startseite.
    Die Seite ist ein Gang durch den Wald, vom Tageslicht bis ans Lagerfeuer:
      1. Laub    - Wind und Licht im Laub hinter Michael (Hero)
-     2. Weg     - die goldene Linie, die mit dem Scrollen mitgeht
+     2. Weg     - die Wolfsfaehrte, die mit dem Scrollen mitgeht
      3. Blaetter- Blattschatten auf der hellen Lichtung (Stimmen)
      4. Tannen  - Blaetterdach am Eingang und Waldrand am Fuss der Lichtung
      5. Tiefe   - leichte Parallaxe der grossen Fotos (nur Desktop)
@@ -160,132 +160,118 @@
     else foto.addEventListener('load', los, { once: true });
   }
 
-  /* --- 2. Weg: die goldene Linie -----------------------------------------
-     Beginnt streng und rechtwinklig beim Projektmanager, wird nach dem Zitat
-     weich und schwingt, und rollt sich bei "angekommen" zur Koru ein. Sie
-     wird aus den echten Positionen der Fotos gerechnet und laeuft deshalb nie
-     durch den Text. Am Handy fuehrt sie links neben dem Text entlang. */
+  /* --- 2. Weg: die Wolfsfaehrte -------------------------------------------
+     Beginnt unter dem Zitat und zieht zwischen Foto und Text durch die drei
+     Stationen bis zum Gespraech. Der Wolf schnuert, setzt die Pfoten also fast
+     in eine Linie. Gerechnet aus den echten Positionen der Bloecke, damit nie
+     ein Abdruck auf Text oder Foto liegt. Am Handy laeuft sie links neben dem
+     Text und hinter den Fotos durch. */
   function weg() {
     var strecke = document.getElementById('strecke');
     if (!strecke) return;
     var NS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'pfad');
-    svg.setAttribute('aria-hidden', 'true');
-    var machen = function (name, klasse) {
+    var machen = function (name, werte, eltern) {
       var e = document.createElementNS(NS, name);
-      e.setAttribute('class', klasse);
-      svg.appendChild(e);
+      for (var w in werte) e.setAttribute(w, werte[w]);
+      if (eltern) eltern.appendChild(e);
       return e;
     };
-    var spur = machen('path', 'spur'), linie = machen('path', 'linie');
-    var knospe = machen('circle', 'knospe'), schein = machen('circle', 'schein'), funke = machen('circle', 'funke');
-    knospe.setAttribute('r', 6);
-    schein.setAttribute('r', 15);
-    funke.setAttribute('r', 3.6);
+    var svg = machen('svg', { 'class': 'faehrte', 'aria-hidden': 'true' });
+    // Ein Abdruck, Zehen nach oben: Ballen, vier Zehen, Krallen
+    var pfote = machen('g', { id: 'pfote' }, machen('defs', {}, svg));
+    machen('path', { d: 'M0 .5C3.6 .5 6 4 8.4 6.8C10.6 9.4 9.4 13 6 12.8C3.8 12.6 2 11.4 0 11.4C-2 11.4 -3.8 12.6 -6 12.8C-9.4 13 -10.6 9.4 -8.4 6.8C-6 4 -3.6 .5 0 .5Z' }, pfote);
+    [[-3.9, -7.4, 2.9, 5, -5], [3.9, -7.4, 2.9, 5, 5], [-9.7, -1.2, 2.7, 4.6, -17], [9.7, -1.2, 2.7, 4.6, 17]].forEach(function (z) {
+      machen('ellipse', { cx: z[0], cy: z[1], rx: z[2], ry: z[3], transform: 'rotate(' + z[4] + ' ' + z[0] + ' ' + z[1] + ')' }, pfote);
+    });
+    machen('path', { d: 'M-4.5 -13.6L-4.9 -16.4L-3.6 -13.8ZM4.5 -13.6L4.9 -16.4L3.6 -13.8ZM-11.4 -6.6L-12.9 -9L-10.6 -7.2ZM11.4 -6.6L12.9 -9L10.6 -7.2Z' }, pfote);
+    var gruppe = machen('g', {}, svg), linie = machen('path', { fill: 'none' }, svg);
     strecke.insertBefore(svg, strecke.firstChild);
 
-    var kopf = strecke.querySelector('.weg-kopf');
     var kapitel = [].slice.call(strecke.querySelectorAll('.chapter'));
-    var band = strecke.querySelector('.weg-quote');
-    var fotos = [], tabelle = [], laenge = 0, bisSpirale = 0, yEnde = 0, ist = 0;
-
+    var zitat = strecke.querySelector('.weg-quote');
+    var tritte = [], gegangen = 0, naechster = 0;
     var r = function (x) { return Math.round(x * 10) / 10; };
 
     var rechnen = function () {
       var o = strecke.getBoundingClientRect();
+      // offset statt getBoundingClientRect: unabhaengig vom Einblenden und Wachsen
       var kasten = function (el) {
-        var k = el.getBoundingClientRect();
-        return { l: k.left - o.left, r: k.right - o.left, t: k.top - o.top, b: k.bottom - o.top, m: (k.left + k.right) / 2 - o.left };
+        var x = 0, y = 0, e = el;
+        while (e && e !== strecke) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+        return { l: x, t: y, r: x + el.offsetWidth, b: y + el.offsetHeight };
       };
-      var K = kapitel.map(kasten), F = kapitel.map(function (c) { return kasten(c.querySelector('.ch-media')); });
-      var B = kasten(band), S = kasten(kopf), T = kasten(kapitel[2].querySelector('.ch-text'));
-      fotos = F.map(function (f) { return [f.t, f.b]; });
-      var mitte = o.width / 2, d, radius, zx, zy, start;
-
-      if (breit.matches) {
-        var ecke1 = K[0].t - 46, ecke2 = K[0].b + 54;
-        d = 'M' + r(mitte) + ' ' + r(S.b + 4) + 'V' + r(ecke1) + 'H' + r(F[0].m) + 'V' + r(ecke2) + 'H' + r(mitte) + 'V' + r(B.b);
-        d += 'C' + r(mitte) + ' ' + r(B.b + 96) + ' ' + r(F[1].m) + ' ' + r(K[1].t - 120) + ' ' + r(F[1].m) + ' ' + r(F[1].t + 30);
-        d += 'V' + r(F[1].b - 30);
-        d += 'C' + r(F[1].m) + ' ' + r(K[1].b + 150) + ' ' + r(F[2].m) + ' ' + r(K[2].t - 150) + ' ' + r(F[2].m) + ' ' + r(F[2].t + 30);
-        d += 'V' + r(F[2].b - 30);
-        radius = 62;
-        zx = T.l + (T.r - T.l) * .5;
-        zy = F[2].b + 62 - radius;
-        d += 'C' + r(F[2].m) + ' ' + r(zy + radius + 6) + ' ' + r(zx - 190) + ' ' + r(zy + radius) + ' ' + r(zx) + ' ' + r(zy + radius);
-        start = 90;
-      } else {
-        var x = K[0].l + 7, y = B.b, schwung = 1;
-        d = 'M' + r(x) + ' ' + r(F[0].b - 6) + 'V' + r(y);
-        radius = 40;
-        zy = K[2].b + 54;
-        var stueck = (zy - y) / Math.max(2, Math.round((zy - y) / 150));
-        while (y < zy - 2) {
-          d += 'C' + r(x + 9 * schwung) + ' ' + r(y + stueck * .33) + ' ' + r(x + 9 * schwung) + ' ' + r(y + stueck * .67) + ' ' + r(x) + ' ' + r(y + stueck);
-          y += stueck;
-          schwung = -schwung;
+      var Z = kasten(zitat), K = kapitel.map(kasten);
+      var F = kapitel.map(function (k) { return kasten(k.querySelector('.ch-media')); });
+      var T = kapitel.map(function (k) { return kasten(k.querySelector('.ch-text')); });
+      var mitte = o.width / 2, gross = breit.matches, x = mitte, y = Z.b + 26, d = 'M' + r(x) + ' ' + r(y);
+      var schwung = function (nx, ny) {
+        var h = (ny - y) * .55;
+        d += 'C' + r(x) + ' ' + r(y + h) + ' ' + r(nx) + ' ' + r(ny - h) + ' ' + r(nx) + ' ' + r(ny);
+        x = nx; y = ny;
+      };
+      K.forEach(function (k, i) {
+        if (gross) {
+          var gasse = F[i].l < T[i].l ? (F[i].r + T[i].l) / 2 : (T[i].r + F[i].l) / 2;
+          schwung(gasse, k.t + 24);
+          // in der Gasse leicht pendeln, kein Lineal
+          schwung(gasse + (i % 2 ? -13 : 13), k.t + (k.b - k.t) * .52);
+          schwung(gasse, k.b - 12);
+        } else {
+          schwung(mitte, F[i].t + 20);
+          schwung(T[i].l + 15, F[i].b - 20);
+          schwung(T[i].l + 15, T[i].b - 6);
         }
-        zx = x + radius;
-        start = 180;
-      }
-      var gerade = d;
-      for (var i = 1; i <= 90; i++) {
-        var a = i / 90, w = (start - a * 360 * 2.1) * Math.PI / 180;
-        var rad = 7 + (radius - 7) * Math.pow(1 - a, 1.12);
-        d += 'L' + r(zx + Math.cos(w) * rad) + ' ' + r(zy + Math.sin(w) * rad);
-      }
+      });
+      schwung(mitte, o.height - 30);
 
+      linie.setAttribute('d', d);
       svg.setAttribute('viewBox', '0 0 ' + r(o.width) + ' ' + r(o.height));
       svg.setAttribute('width', r(o.width));
       svg.setAttribute('height', r(o.height));
-      linie.setAttribute('d', gerade);
-      bisSpirale = linie.getTotalLength();
-      linie.setAttribute('d', d);
-      spur.setAttribute('d', d);
-      laenge = linie.getTotalLength();
-      var ende = linie.getPointAtLength(laenge);
-      knospe.setAttribute('cx', r(ende.x));
-      knospe.setAttribute('cy', r(ende.y));
-      linie.style.strokeDasharray = laenge + ' ' + laenge;
 
-      tabelle = [];
-      for (var l = 0; l <= bisSpirale; l += 8) tabelle.push([linie.getPointAtLength(l).y, l]);
-      yEnde = linie.getPointAtLength(bisSpirale).y;
-      setzen(ruhig ? laenge : Math.min(ist, laenge));
-    };
-
-    var setzen = function (l) {
-      ist = l;
-      linie.style.strokeDashoffset = laenge - l;
-      var p = linie.getPointAtLength(l);
-      [schein, funke].forEach(function (k) { k.setAttribute('cx', r(p.x)); k.setAttribute('cy', r(p.y)); });
-      svg.classList.toggle('angekommen', l >= laenge - 2);
-      // Hinter einem Foto glimmt der Funke nicht, sonst quillt sein Schein am Rand hervor
-      var dahinter = fotos.some(function (f) { return p.y > f[0] && p.y < f[1]; }) && l < bisSpirale;
-      svg.classList.toggle('unterwegs', l > 4 && l < laenge - 2 && !dahinter);
-    };
-
-    var ziel = function () {
-      var y = innerHeight * .66 - strecke.getBoundingClientRect().top;
-      if (!tabelle.length || y < tabelle[0][0]) return 0;
-      if (y >= yEnde) return bisSpirale + (laenge - bisSpirale) * Math.min(1, (y - yEnde) / (innerHeight * .2));
-      var a = 0, b = tabelle.length - 1;
-      while (a < b) { var m = (a + b + 1) >> 1; if (tabelle[m][0] <= y) a = m; else b = m - 1; }
-      return tabelle[a][1];
+      var schritt = gross ? 44 : 34, seite = gross ? 8 : 5.5, mass = gross ? 1 : .7, laenge = linie.getTotalLength();
+      gruppe.textContent = '';
+      tritte = [];
+      for (var l = 0, nr = 0; l < laenge; l += schritt, nr++) {
+        var a = linie.getPointAtLength(l), b = linie.getPointAtLength(Math.min(laenge, l + 3)), c = linie.getPointAtLength(Math.max(0, l - 3));
+        var w = Math.atan2(b.y - c.y, b.x - c.x), v = nr % 2 ? 1 : -1;
+        var px = a.x - Math.sin(w) * seite * v, py = a.y + Math.cos(w) * seite * v;
+        if (F.some(function (f) { return px > f.l - 18 && px < f.r + 18 && py > f.t - 20 && py < f.b + 18; })) continue;
+        var platz = machen('g', { transform: 'translate(' + r(px) + ' ' + r(py) + ') rotate(' + r(w * 180 / Math.PI + 90 + v * 5) + ') scale(' + mass + ')' }, gruppe);
+        var tritt = machen('g', { 'class': 'tritt' }, platz);
+        machen('use', { href: '#pfote' }, tritt);
+        tritte.push([tritt, py]);
+      }
+      // schon Gegangenes steht nach dem Drehen des Handys sofort wieder da
+      gegangen = ruhig ? tritte.length : Math.min(gegangen, tritte.length);
+      for (var i = 0; i < gegangen; i++) tritte[i][0].setAttribute('class', 'tritt alt');
     };
 
     rechnen();
-    var warten = null;
-    var neu = function () { clearTimeout(warten); warten = setTimeout(rechnen, 120); };
-    addEventListener('resize', neu, { passive: true });
-    addEventListener('load', neu);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(neu);
+    var warten = null, breite = strecke.offsetWidth, hoehe = strecke.offsetHeight;
+    var neu = function () {
+      clearTimeout(warten);
+      warten = setTimeout(function () {
+        if (strecke.offsetWidth === breite && strecke.offsetHeight === hoehe) return;
+        breite = strecke.offsetWidth; hoehe = strecke.offsetHeight;
+        rechnen();
+      }, 120);
+    };
+    // Schriften, Bilder, Drehen des Handys: jede Aenderung der Groesse rechnet neu
+    if ('ResizeObserver' in window) new ResizeObserver(neu).observe(strecke);
+    else addEventListener('resize', neu, { passive: true });
     if (ruhig) return;
-    // Wer den Weg gegangen ist, ist ihn gegangen: die Linie laeuft nicht zurueck.
-    solangeSichtbar(strecke, function () {
-      var z = ziel();
-      if (z > ist + .5) setzen(Math.min(z, ist + Math.max(2, (z - ist) * .075)));
+
+    // Das Scrollen gibt nur vor, wie weit - gehen tut der Wolf im eigenen
+    // Schritt, Pfote fuer Pfote. Wer schnell scrollt, laesst ihn traben.
+    solangeSichtbar(strecke, function (zeit) {
+      if (gegangen >= tritte.length || zeit < naechster) return;
+      var bis = innerHeight * .74 - strecke.getBoundingClientRect().top, offen = 0;
+      while (gegangen + offen < tritte.length && tritte[gegangen + offen][1] <= bis) offen++;
+      if (!offen) return;
+      tritte[gegangen][0].setAttribute('class', 'tritt da');
+      gegangen++;
+      naechster = zeit + (offen > 14 ? .03 : offen > 5 ? .085 : .17);
     });
   }
 
